@@ -9,7 +9,7 @@
    secret, and every AI call must degrade to the local engine. */
 const DEFAULT_GEMINI_KEY = '';
 
-const APP_VERSION = '1.2.7';
+const APP_VERSION = '1.2.8';
 
 const App = {
   KEY: 'mindy.v1',
