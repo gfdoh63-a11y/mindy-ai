@@ -113,7 +113,7 @@ const Tools = {
           App.n(r.stats.words) + ' ' + App.t('common.words'),
           App.n(r.stats.sentences) + ' ' + App.t('common.sentences'),
           App.t('sum.reading') + ': ' + App.n(r.stats.readMin) + ' ' + App.t('common.min'),
-          App.n(r.stats.compression) + '% ' + App.t('sum.compression')
+          App.pctText(r.stats.compression) + ' ' + App.t('sum.compression')
         ]) +
         this.block('sum.summary', 'i-sparkle',
           `<p id="sumTextOut">${App.esc(r.summary)}</p>`, '') +
@@ -623,7 +623,7 @@ const Tools = {
     const html = `
       <div class="score-ring">
         <svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" cx="60" cy="60" r="54" style="stroke-dasharray:${circ};stroke-dashoffset:${dash}"/></svg>
-        <b>${App.n(pct)}%</b><small>${App.esc(App.t('quiz.of', { n: App.n(total) }))}</small>
+        <b>${App.pctText(pct)}</b><small>${App.esc(App.t('quiz.of', { n: App.n(total) }))}</small>
       </div>
       <p class="center" style="margin-bottom:16px">${App.esc(App.t(msg))}</p>
       <h3 style="margin:18px 0 10px">${App.esc(App.t('quiz.review'))}</h3>

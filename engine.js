@@ -239,6 +239,47 @@ const Engine = (() => {
     return a;
   }
 
+  /* An item is only usable if the sentence it came from is a real clause
+     (it carries a verb) and the blanked word is something the text defines. */
+  const EN_VERB = /^(is|are|was|were|be|been|has|have|had|can|could|will|would|use|uses|used|rise|rises|open|opens|prevent|prevents|release|releases|trigger|triggers|maintain|maintains|damage|damages|slow|slows|travel|travels|conduct|conducts|produce|produces|begin|begins|move|moves|bind|binds|allow|allows|depend|depends|carry|carries|make|makes|cause|causes|block|blocks|increase|increases|decrease|decreases|include|includes|contain|contains|need|needs|require|requires|show|shows|occur|occurs|happen|happens)$/i;
+
+  function hasVerb(sent) {
+    const ws = words(sent);
+    if (!/[\u0600-\u06FF]/.test(sent)) {
+      for (const w of ws) {
+        if (EN_VERB.test(w)) return true;
+        if (w.length > 4 && /(ed|ing)$/i.test(w)) return true;
+      }
+      return false;
+    }
+    for (const w of ws) {
+      if (/^(كان|كانت|يكون|تكون|هو|هي|يتم|تتم|تم|تمت|يوجد|توجد|يحدث|تحدث)$/.test(w)) return true;
+      if (!w.startsWith('ال') && /^[\u064A\u062A\u0646][\u0621-\u064A]{3,}$/.test(w)) return true;
+    }
+    return false;
+  }
+
+  function definedTerms(text) {
+    const set = new Set();
+    for (const s of sentences(text)) {
+      const add = (head) => {
+        const h = String(head || '').trim();
+        if (h.length < 3) return;
+        set.add(norm(h));
+        for (const w of words(h)) if (w.length >= 4) set.add(norm(w));
+      };
+      const m1 = s.match(/^(.{3,50}?)\s*[:\uFF1A]\s+/);
+      if (m1) add(m1[1]);
+      const m2 = s.match(/^(.{3,40}?)\s+(?:هو|هي)\s/);
+      if (m2) add(m2[1]);
+      const m3 = s.match(/^(.{3,45}?)\s+(?:is|are|means|refers to)\s/i);
+      if (m3) add(m3[1]);
+    }
+    return set;
+  }
+
+  const wordShape = (w) => (/^ال/.test(w) ? 'd' : 'b') + (/(ة)$/.test(w) ? 'f' : '') + (/(ون|ات|ين)$/.test(w) ? 'p' : '');
+
   function makeQuiz(text, count) {
     const all = sentences(text).filter((s) => {
       const n = words(s).length;
@@ -251,6 +292,7 @@ const Engine = (() => {
     const sents = solid.length >= Math.min(6, count) ? solid : all;
 
     const counts = termStats(text);
+    const defined = definedTerms(text);
     const pool = [...counts.entries()]
       .filter(([w]) => w.length >= 3)
       .sort((a, b) => b[1] - a[1])
@@ -282,6 +324,9 @@ const Engine = (() => {
       if (!reTerm.test(sent)) continue;
 
       const type = types[questions.length % types.length];
+      if (!hasVerb(sent)) continue;
+      const termDefined = defined.has(norm(term)) || (counts.get(term) || 0) >= 3;
+      if (type !== 'tf' && !termDefined) continue;
 
       if (type === 'tf') {
         const flipped = Math.random() < 0.5 ? flipSentence(sent) : null;
@@ -318,8 +363,11 @@ const Engine = (() => {
       const nice = pool.filter((t) => norm(t) !== norm(term) && !inSentSet.has(norm(t))
         && /[\u0600-\u06FF]/.test(t) === arabicTerm
         && t.length >= lo && t.length <= hi);
-      const distractors = shuffle(nice.length >= 3 ? nice : pool.filter((t) => norm(t) !== norm(term))).slice(0, 3);
-      if (distractors.length < 3) continue;
+      const sameShape = nice.filter((t) => wordShape(t) === wordShape(term));
+      const distractors = sameShape.length >= 2
+        ? shuffle(sameShape).slice(0, 3)
+        : shuffle(nice.length >= 2 ? nice : pool.filter((t) => norm(t) !== norm(term))).slice(0, 2);
+      if (distractors.length < 2) continue;
       const options = shuffle([term, ...distractors]);
       questions.push({
         type: 'mcq', prompt: blanked, options,

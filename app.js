@@ -9,7 +9,7 @@
    secret, and every AI call must degrade to the local engine. */
 const DEFAULT_GEMINI_KEY = '';
 
-const APP_VERSION = '1.2.4';
+const APP_VERSION = '1.2.5';
 
 const App = {
   KEY: 'mindy.v1',
@@ -147,6 +147,12 @@ const App = {
   cardsWord(n) {
     if (this.state.lang === 'ar') return n === 1 ? 'كارت واحد' : n === 2 ? 'كارتّين' : this.n(n) + ' كروت';
     return n === 1 ? '1 card' : this.n(n) + ' cards';
+  },
+
+  /* A percentage is one left-to-right token: inside an Arabic paragraph the
+     "%" would otherwise be pushed to the left of the digits. */
+  pctText(n) {
+    return '\u2066' + this.f(n) + '%\u2069';
   },
 
   daysWord(n) {
@@ -349,7 +355,7 @@ const App = {
     this.$('#statMin').textContent = this.f((this.act().minutes || 0));
     const ring = this.$('#todayRing .ring-fg');
     if (ring) ring.style.strokeDashoffset = String(113 - (113 * pct) / 100);
-    this.$('#todayRingTxt').textContent = this.f(pct) + '%';
+    this.$('#todayRingTxt').textContent = this.pctText(pct);
 
     // tools grid
     const tools = [
