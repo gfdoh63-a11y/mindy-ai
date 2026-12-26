@@ -642,7 +642,7 @@ input:focus, textarea:focus { border-color: rgba(139,92,246,.7); background: rgb
 .sheet h3 { margin-bottom: 14px; font-size: 16px; }
 
 /* ── toasts ─────────────────────────────────────────────── */
-.toasts { position: fixed; inset-inline: 0; inset-block-start: calc(env(safe-area-inset-top) + 8px); z-index: 60; display: grid; gap: 8px; justify-items: center; pointer-events: none; padding: 0 20px; }
+.toasts { position: fixed; inset-inline: 0; inset-block-end: calc(env(safe-area-inset-bottom) + 76px); z-index: 60; display: grid; gap: 8px; justify-items: center; pointer-events: none; padding: 0 20px; }
 .toast { background: rgba(24, 22, 40, .97); border: 1px solid var(--stroke-hi); border-radius: 999px; padding: 9px 15px; font-size: 12.5px; box-shadow: 0 18px 40px -18px #000; animation: toastIn .35s var(--ease-2) both; max-width: 100%; }
 .toast.out { animation: toastOut .3s var(--ease) forwards; }
 @keyframes toastIn { from { opacity: 0; transform: translateY(-14px) scale(.96); } }
@@ -788,10 +788,9 @@ input:focus, textarea:focus { border-color: rgba(139,92,246,.7); background: rgb
 #screen-summarize .field, #screen-tutor .field { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 120px; }
 #screen-summarize .field textarea, #screen-tutor .field textarea { flex: 1 1 auto; }
 #screen-quiz .scroll > #quizSetup { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
-#quizSetup .field { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 110px; }
-#quizSetup .field textarea { flex: 1 1 auto; }
-#screen-translate .tr-head { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 110px; }
-#screen-translate .tr-head textarea { flex: 1 1 auto; }
+#quizSetup .field { flex: 0 0 auto; display: flex; flex-direction: column; min-height: 0; }
+#quizSetup .field textarea { flex: 1 1 auto; max-height: 176px; overflow: auto; }
+#screen-translate .tr-head { flex: 0 0 auto; }
 #screen-translate .out { flex: 1 1 auto; }
 #screen-planner .task-list { flex: 0 0 auto; align-content: start; }
 #screen-planner .focus-card, #screen-planner .focus-block { margin-top: auto; }

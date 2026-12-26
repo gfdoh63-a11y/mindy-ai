@@ -540,7 +540,7 @@ const Tools = {
     if (!q) return;
     const total = this.quiz.qs.length;
     App.$('#quizProg').style.width = Math.round(((this.quiz.i) / total) * 100) + '%';
-    App.$('#quizCounter').textContent = App.f(this.quiz.i + 1) + ' / ' + App.f(total);
+    App.$('#quizCounter').textContent = App.t('quiz.counter', { a: App.f(this.quiz.i + 1), b: App.f(total) });
     const nextBtn = App.$('#quizNext');
     nextBtn.textContent = this.quiz.i === total - 1 ? App.t('quiz.finish') : App.t('quiz.next');
     nextBtn.disabled = this.quiz.selected === null;
@@ -703,14 +703,14 @@ const Tools = {
     if (online) {
       html = `<section class="block">
         <span class="tr-src-badge">${App.esc(App.t('tr.online'))}</span>
-        <p class="tr-out-text">${App.esc(online)}</p>
+        <p class="tr-out-text" dir="${to === 'en' ? 'ltr' : 'rtl'}">${App.esc(online)}</p>
         <div class="block-actions" style="margin-top:12px">
           <button class="btn btn-soft" type="button" data-copy-out><svg class="ic"><use href="#i-copy"/></svg>${App.esc(App.t('common.copy'))}</button>
           <button class="btn btn-soft" type="button" data-speak-out><svg class="ic"><use href="#i-speaker"/></svg>${App.esc(App.t('common.listen'))}</button>
         </div>
       </section>`;
-      const hits = local.gloss.filter((g) => g.dst).slice(0, 12);
-      if (hits.length) {
+      const hits = local.gloss.filter((g) => g.dst && g.src.length >= 3 && !Engine.isStop(String(g.src).toLowerCase())).slice(0, 8);
+      if (hits.length >= 3) {
         html += this.block('tr.words', 'i-translate',
           `<div class="tr-gloss">${hits.map((g) => `<div><b>${App.esc(g.src)}</b><span>${App.esc(g.dst)}</span></div>`).join('')}</div>`);
       }
@@ -718,7 +718,7 @@ const Tools = {
       const note = navigator.onLine ? App.t('tr.onlineFail') : App.t('toast.netOff');
       html = `<section class="block">
         <span class="tr-src-badge">${App.esc(App.t('tr.offline'))}</span>
-        <p class="tr-out-text">${App.esc(local.out)}</p>
+        <p class="tr-out-text" dir="${to === 'en' ? 'ltr' : 'rtl'}">${App.esc(local.out)}</p>
         <p class="tiny muted" style="margin-top:10px">${App.esc(App.t('tr.offlineNote', { n: App.n(Engine.dictSize()) }))}</p>
         <p class="tiny muted">${App.esc(note)}</p>
         <div class="block-actions" style="margin-top:12px">
@@ -726,7 +726,7 @@ const Tools = {
           <button class="btn btn-soft" type="button" data-speak-out><svg class="ic"><use href="#i-speaker"/></svg>${App.esc(App.t('common.listen'))}</button>
         </div>
       </section>` +
-      (local.gloss.filter((g) => g.dst).length ? this.block('tr.words', 'i-translate',
+      (local.gloss.filter((g) => g.dst).length >= 3 ? this.block('tr.words', 'i-translate',
         `<div class="tr-gloss">${local.gloss.filter((g) => g.dst).slice(0, 30).map((g) => `<div><b>${App.esc(g.src)}</b><span>${App.esc(g.dst)}</span></div>`).join('')}</div>` +
         (local.missing.length ? `<p class="tiny muted" style="margin-top:10px">${App.esc(App.t('tr.missing', { n: App.n(local.missing.length) }))}</p>` : '')) : '');
     }

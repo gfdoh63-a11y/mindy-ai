@@ -601,6 +601,111 @@ const DICT_RAW = `
 بصوت أعلى|louder
 أبطأ قليلا|a little slower
 اكتبها من فضلك|please write it
+
+# school science: biology, chemistry, physics, maths
+الجهاز العصبي|nervous system
+الجهاز العصبي المركزي|central nervous system
+الجهاز العصبي الطرفي|peripheral nervous system
+الخلية العصبية|neuron
+العصبون|neuron
+السيال العصبي|nerve impulse
+السيال|impulse
+السيالات|impulses
+المحور|axon
+المحور الأسطواني|axon
+التشعبات|dendrites
+غمد الميالين|myelin sheath
+الميالين|myelin
+الغمد|sheath
+المشبك|synapse
+الشق المشبكي|synaptic cleft
+الناقل العصبي|neurotransmitter
+النواقل الكيميائية|neurotransmitters
+المخ|brain
+الحبل الشوكي|spinal cord
+السمبثاوي|sympathetic
+النظير سمبثاوي|parasympathetic
+المنعكس|reflex
+المنعكسات|reflexes
+العضلة|muscle
+العضلات|muscles
+العصب|nerve
+الأعصاب|nerves
+الغدة|gland
+الهرمون|hormone
+الهرمونات|hormones
+المستقبلات|receptors
+التنبيه|stimulus
+الاستجابة|response
+جهد الغشاء|membrane potential
+إزالة الاستقطاب|depolarization
+الاستقطاب|polarization
+الصوديوم|sodium
+البوتاسيوم|potassium
+الأكسجين|oxygen
+ثاني أكسيد الكربون|carbon dioxide
+الجلوكوز|glucose
+البروتين|protein
+الكربوهيدرات|carbohydrates
+الدهون|fats
+الحمض النووي|DNA
+الكروموسوم|chromosome
+الجين|gene
+الوراثة|heredity
+التكاثر|reproduction
+الخلية|cell
+الخلايا|cells
+النواة|nucleus
+السيتوبلازم|cytoplasm
+الغشاء|membrane
+البلاستيدات الخضراء|chloroplasts
+الكلوروفيل|chlorophyll
+البناء الضوئي|photosynthesis
+التنفس الخلوي|cellular respiration
+الأيض|metabolism
+الإنزيم|enzyme
+الدم|blood
+القلب|heart
+الرئة|lung
+الكلية|kidney
+الكبد|liver
+الجهاز الهضمي|digestive system
+الجهاز التنفسي|respiratory system
+الجهاز الدوري|circulatory system
+الضغط|pressure
+السرعة|speed
+التسارع|acceleration
+القوة|force
+الطاقة|energy
+الكتلة|mass
+الوزن|weight
+الجهد|potential
+التيار|current
+المقاومة|resistance
+الذرة|atom
+الجزيء|molecule
+المركب|compound
+العنصر|element
+التفاعل الكيميائي|chemical reaction
+الحمض|acid
+القاعدة|base
+الأكسدة|oxidation
+الاختزال|reduction
+المعادلة|equation
+المتجه|vector
+المشتقة|derivative
+التكامل|integral
+الاحتمال|probability
+المتوسط|average
+النسبة|ratio
+المثلث|triangle
+الدائرة|circle
+الزاوية|angle
+النقل|transport
+يزيد|increases
+يقل|decreases
+يرتفع|rises
+ينخفض|falls
 `;
 
 const DICT = {

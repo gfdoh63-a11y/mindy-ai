@@ -14,9 +14,54 @@ const Engine = (() => {
 
   /* Words that carry no subject meaning — they make useless key terms,
      flashcards and quiz answers even when they are frequent. */
-  const GENERIC = new Set(('عمليه العمليه موجود موجوده الموجوده طريقه حاله نتيجه جزء نوع عدد مجموعه بشكل ايضا حيث بينما خلال حسب يمكن ممكن يجب لذلك كذلك ايضا بعض جميع اكثر اقل جدا ذات ذلك هذه وهذا وهو وهي كما وقد وكان كانت يكون تكون هناك هنا الان هذا تلك الذي التي الذين ما لا ان انه أنها فيها فيه عليه عليها منه منها اليه إليها بين بعد قبل عند منذ نحو حول ضمن دون سوى غير مثل عبر مقابل أثناء أثناء testing example thing things process method result case type part group kind such also however therefore').split(/\s+/).filter(Boolean));
+  const GENERIC = new Set(('عمليه العمليه موجود موجوده الموجوده طريقه حاله نتيجه جزء نوع عدد مجموعه بشكل ايضا حيث بينما خلال حسب يمكن ممكن يجب لذلك كذلك ايضا بعض جميع اكثر اقل جدا ذات ذلك هذه وهذا وهو وهي كما وقد وكان كانت يكون تكون هناك هنا الان هذا تلك الذي التي الذين ما لا ان انه أنها فيها فيه عليه عليها منه منها اليه إليها بين بعد قبل عند منذ نحو حول ضمن دون سوى غير مثل عبر مقابل أثناء أثناء الفصل الباب الوحده الوحدة المحاضره المحاضرة الدرس السؤال اسئله أسئلة المراجعه المراجعة مللي فولت متر مترا نانومتر ثانيه ثانية دقيقه دقيقة ساعه ساعة زوج زوجا نسبه نسبة testing example thing things process method result case type part group kind such also however therefore').split(/\s+/).filter(Boolean));
 
   const LETTER = /[\p{L}\p{N}]/u;
+
+  /* Source bullets and numbering: "- ", "3) ", "أ) ", "• " */
+  const LIST_MARK = /^(?:[-–—•*·]+\s*|\d{1,2}\s*[).\-]\s*|[\u0621-\u064A]\s*[)\-]\s*)+/;
+
+  /* A heading is not a sentence a student can revise from. */
+  const HEAD_RE = /^(?:ال)?(?:فصل|باب|وحده|وحدة|محاضره|محاضرة|درس|ملاحظات|تمارين|اسئله|أسئلة|مراجعه|مراجعة|مقدمه|مقدمة|خاتمه|خاتمة|اهداف|أهداف)(?=\s|$)/;
+  const ASK_RE = /^(?:علل|اذكر|اذكرى|قارن|وضح|اشرح|احسب|عدد|عرف|عرّف|لماذا|كيف|ماذا|اكتب|حدد|صنف|بين|اذكر)(?=\s|:|$)/;
+
+  function isHeading(s) {
+    const w = words(s).length;
+    if (w > 14) return false;
+    if (/[:：]\s*$/.test(s)) return true;
+    const t = String(s).replace(/^[^\p{L}]+/u, '');
+    return HEAD_RE.test(t) && w <= 10;
+  }
+  function isPrompt(s) {
+    const t = String(s).replace(/^[^\p{L}]+/u, '');
+    if (ASK_RE.test(t)) return true;
+    // a question marker further in, e.g. a heading glued to "علل: …"
+    return /(?:^|\s)(?:علل|قارن|اذكر|وضح|اشرح|احسب|عدد|عرّف|لماذا|كيف|ماذا)(?=\s*:)/.test(t.slice(0, 90));
+  }
+
+  /* Words that flip a statement's meaning — used to build a false
+     true/false item that still reads like Arabic, instead of a
+     nonsense word swap. */
+  const ANTONYMS = [
+    ['يزيد', 'يقل'], ['يزداد', 'يقل'], ['يرتفع', 'ينخفض'], ['يرتفع', 'يقل'],
+    ['أكبر', 'أصغر'], ['أعلى', 'أقل'], ['أعلى', 'أدنى'], ['داخل', 'خارج'],
+    ['قبل', 'بعد'], ['موجب', 'سالب'], ['موجبًا', 'سالبًا'], ['سالب', 'موجب'], ['سالبًا', 'موجبًا'],
+    ['سريع', 'بطيء'], ['يفتح', 'يغلق'], ['تنقبض', 'تنبسط'], ['يقوي', 'يضعف'],
+    ['ينشط', 'يثبط'], ['مركزي', 'طرفي'], ['إرادي', 'لا إرادي'], ['إرادية', 'لا إرادية'],
+    ['حسية', 'حركية'], ['يمتص', 'يعكس'], ['يوسع', 'يضيق'], ['يتسع', 'يضيق'],
+    ['increase', 'decrease'], ['higher', 'lower'], ['before', 'after'], ['positive', 'negative'],
+    ['inside', 'outside'], ['open', 'close'], ['fast', 'slow'], ['more', 'less']
+  ];
+
+  function flipSentence(sent) {
+    for (const pair of ANTONYMS) {
+      for (const [from, to] of [pair, [pair[1], pair[0]]]) {
+        const re = new RegExp('(^|[^\\p{L}])(' + from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?=[^\\p{L}]|$)', 'iu');
+        if (re.test(sent)) return sent.replace(re, (m, pre) => pre + to);
+      }
+    }
+    return null;
+  }
 
   function words(text) {
     return (text.match(/[\p{L}\p{N}'’-]+/gu) || []);
@@ -49,7 +94,7 @@ const Engine = (() => {
     const out = [];
     let carry = '';
     for (let s of rough) {
-      s = s.trim();
+      s = s.trim().replace(LIST_MARK, '');
       if (!s) continue;
       const merged = (carry ? carry + ' ' : '') + s;
       const wc = words(merged).length;
@@ -73,13 +118,20 @@ const Engine = (() => {
       if (isStop(k)) continue;
       if (GENERIC.has(k) || GENERIC.has(DICT.normAr(k))) continue;
       if (k.length < 4) continue;
+      // Arabic verb shape (يت/تن/ين/يس…) makes a useless key term
+      if (!k.startsWith('ال') && /^[\u064A\u062A\u0646][\u0621-\u064A]{3,}$/.test(k)) continue;
+      // conjunction / preposition glued to the front, or a pronoun suffix
+      if (!k.startsWith('ال') && /^[وفبكل][\u0621-\u064A]{3,}$/.test(k)) continue;
+      if (k.length >= 4 && /(ه|ها|هم|هما|كم|نا)$/.test(k) && !/(اة|اه)$/.test(k)) continue;
       counts.set(k, (counts.get(k) || 0) + 1);
     }
     return counts;
   }
 
   function summarize(text, size) {
-    const sents = sentences(text);
+    const all = sentences(text);
+    const kept = all.filter((s) => !isHeading(s) && !isPrompt(s));
+    const sents = kept.length >= 3 ? kept : all;
     if (!sents.length) return null;
     const counts = termStats(text);
     let max = 1;
@@ -188,11 +240,15 @@ const Engine = (() => {
   }
 
   function makeQuiz(text, count) {
-    const sents = sentences(text).filter((s) => {
+    const all = sentences(text).filter((s) => {
       const n = words(s).length;
-      return n >= 7 && n <= 34;
+      return n >= 7 && n <= 34 && !isHeading(s) && !isPrompt(s);
     });
-    if (sents.length < 3) return null;
+    if (all.length < 3) return null;
+    // full statements beat list fragments: prefer sentences that open on a
+    // definite noun ("الجهاز العصبي…") when there are enough of them
+    const solid = all.filter((s) => /^\s*ال/.test(s));
+    const sents = solid.length >= Math.min(6, count) ? solid : all;
 
     const counts = termStats(text);
     const pool = [...counts.entries()]
@@ -219,29 +275,27 @@ const Engine = (() => {
         return re.test(sent);
       });
       if (!inSent.length) continue;
-      const term = inSent[Math.floor(Math.random() * Math.min(4, inSent.length))];
+      const midSent = inSent.filter((t) => !new RegExp('^\\s*' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'iu').test(sent));
+      const pickFrom = midSent.length ? midSent : inSent;
+      const term = pickFrom[Math.floor(Math.random() * Math.min(4, pickFrom.length))];
       const reTerm = new RegExp('(^|[^\\p{L}])(' + term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')([^\\p{L}]|$)', 'iu');
       if (!reTerm.test(sent)) continue;
 
       const type = types[questions.length % types.length];
 
       if (type === 'tf') {
-        const makeFalse = Math.random() < 0.5;
-        let shown = sent;
-        let answer = true;
-        if (makeFalse) {
-          const others = pool.filter((t) => t !== term && norm(t) !== norm(term));
-          if (others.length) {
-            const swap = others[Math.floor(Math.random() * others.length)];
-            shown = sent.replace(reTerm, (m, a, b, c) => a + swap + c);
-            answer = false;
-          }
+        const flipped = Math.random() < 0.5 ? flipSentence(sent) : null;
+        if (flipped && flipped !== sent) {
+          questions.push({
+            type: 'tf', prompt: flipped, answer: false,
+            answerText: 'false', source: sent
+          });
+        } else {
+          questions.push({
+            type: 'tf', prompt: sent, answer: true,
+            answerText: 'true', source: sent
+          });
         }
-        if (norm(shown) === norm(sent)) answer = true;
-        questions.push({
-          type: 'tf', prompt: shown, answer: answer,
-          answerText: answer ? 'true' : 'false', source: sent
-        });
         usedSent.add(si);
         continue;
       }
@@ -257,7 +311,14 @@ const Engine = (() => {
         continue;
       }
 
-      const distractors = shuffle(pool.filter((t) => norm(t) !== norm(term))).slice(0, 3);
+      const inSentSet = new Set(inSent.map(norm));
+      const lo = Math.max(4, Math.round(term.length * 0.6));
+      const hi = Math.round(term.length * 1.9);
+      const arabicTerm = /[\u0600-\u06FF]/.test(term);
+      const nice = pool.filter((t) => norm(t) !== norm(term) && !inSentSet.has(norm(t))
+        && /[\u0600-\u06FF]/.test(t) === arabicTerm
+        && t.length >= lo && t.length <= hi);
+      const distractors = shuffle(nice.length >= 3 ? nice : pool.filter((t) => norm(t) !== norm(term))).slice(0, 3);
       if (distractors.length < 3) continue;
       const options = shuffle([term, ...distractors]);
       questions.push({
@@ -354,9 +415,11 @@ const Engine = (() => {
 
       if (phrase) {
         out += phrase.out;
+        const pw = [];
         for (let q = p; q <= phrase.end; q++) {
-          if (parts[q] && LETTER.test(parts[q])) gloss.push({ src: parts[q], dst: phrase.out });
+          if (parts[q] && LETTER.test(parts[q])) pw.push(parts[q]);
         }
+        if (pw.length) gloss.push({ src: pw.join(' '), dst: phrase.out });
         p = phrase.end;
         continue;
       }
@@ -930,7 +993,7 @@ const Engine = (() => {
   }
 
   return {
-    words, sentences, summarize, studyPack, makeQuiz, detectLang,
+    words, sentences, summarize, studyPack, makeQuiz, detectLang, isStop,
     translateOffline, translateOnline, readFile, pdfText,
     geminiCall, geminiStream, testKey, clean, norm, shuffle,
     isQuotaBlocked: () => quotaUntil > Date.now(),

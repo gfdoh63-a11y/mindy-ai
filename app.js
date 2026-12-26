@@ -9,6 +9,8 @@
    secret, and every AI call must degrade to the local engine. */
 const DEFAULT_GEMINI_KEY = '';
 
+const APP_VERSION = '1.2.4';
+
 const App = {
   KEY: 'mindy.v1',
   state: null,
@@ -690,7 +692,12 @@ const App = {
     this.$('#psTasks').textContent = this.n(doneTasks);
     this.$('#psSummaries').textContent = this.n(this.state.stats.summaries || 0);
     this.$('#psQuizzes').textContent = this.n(this.state.stats.quizzes || 0);
-    this.$('#psStreak').textContent = this.n(this.streak());
+    const st = this.streak();
+    this.$('#psStreak').textContent = this.n(st);
+    const stLbl = this.$('#psStreak').parentNode.querySelector('span');
+    if (stLbl) stLbl.textContent = this.t(st === 1 ? 'profile.streakOne' : 'profile.streak');
+    const foot = this.$('#screen-profile [data-i18n="profile.foot"]');
+    if (foot) foot.textContent = this.t('profile.foot', { v: APP_VERSION });
   },
 
   /* ───────── settings ───────── */
@@ -712,7 +719,7 @@ const App = {
       exState.textContent = ex.date ? this.examLabel() : this.t('exam.none');
     }
     const v = this.$('#setVersion');
-    if (v) v.textContent = 'v1.0.0 · ' + this.n(Engine.dictSize()) + ' ' + (this.state.lang === 'ar' ? 'كلمة في القاموس' : 'dictionary entries');
+    if (v) v.textContent = 'v' + APP_VERSION + ' · ' + this.n(Engine.dictSize()) + ' ' + (this.state.lang === 'ar' ? 'كلمة في القاموس' : 'dictionary entries');
   },
 
   saveKey() {

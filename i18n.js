@@ -145,6 +145,7 @@ const STRINGS = {
     'tutor.needMore': 'النص قصير — محتاج ٦ جُمل على الأقل عشان الحزمة تبقى مفيدة.',
 
     'quiz.title': 'امتحان',
+    'quiz.counter': 'السؤال {a} من {b}',
     'quiz.source': 'النص اللي الامتحان يتبني منه',
     'quiz.useLast': 'استخدم آخر مستند',
     'quiz.count': 'عدد الأسئلة',
@@ -200,7 +201,7 @@ const STRINGS = {
     'planner.add': 'مهمة جديدة',
     'planner.today': 'النهاردة',
     'planner.tomorrow': 'بكرة',
-    'planner.doneOf': '{a} من {b} خلصوا',
+    'planner.doneOf': 'خلصت {a} من {b}',
     'planner.deleted': 'المهمة اتمسحت',
     'planner.added': 'المهمة اتضافت',
     'planner.focusDone': 'جلسة تركيز خلصت — خد ٥ دقايق راحة.',
@@ -227,10 +228,11 @@ const STRINGS = {
     'profile.summaries': 'تلخيص',
     'profile.quizzes': 'امتحان',
     'profile.streak': 'أيام متتابعة',
+    'profile.streakOne': 'يوم متتابع',
     'profile.settings': 'الإعدادات',
     'profile.lang': 'اللغة',
     'profile.about': 'عن التطبيق',
-    'profile.foot': 'MINDY AI · نسخة 1.0 · بياناتك على جهازك',
+    'profile.foot': 'MINDY AI · نسخة {v} · بياناتك على جهازك',
 
     'set.title': 'الإعدادات',
     'set.lang': 'اللغة',
@@ -505,6 +507,7 @@ const STRINGS = {
     'tutor.needMore': 'That text is short — 6 sentences or more makes a useful pack.',
 
     'quiz.title': 'Quiz',
+    'quiz.counter': 'Question {a} of {b}',
     'quiz.source': 'The text to build the quiz from',
     'quiz.useLast': 'Use the last document',
     'quiz.count': 'Questions',
@@ -590,7 +593,7 @@ const STRINGS = {
     'profile.settings': 'Settings',
     'profile.lang': 'Language',
     'profile.about': 'About',
-    'profile.foot': 'MINDY AI · v1.0 · your data stays on this device',
+    'profile.foot': 'MINDY AI · v{v} · your data stays on this device',
 
     'set.title': 'Settings',
     'set.lang': 'Language',
