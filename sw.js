@@ -1,5 +1,5 @@
 /* MINDY AI service worker — offline app shell */
-const VERSION = 'mindy-v1.2.6';
+const VERSION = 'mindy-v1.2.7';
 const SHELL = [
   './',
   './index.html',
