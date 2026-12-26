@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-accent="violet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5">
+<title>MINDY AI — مساعد المذاكرة</title>
+<meta name="description" content="MINDY AI — مساعد مذاكرة ذكي: تلخيص المستندات، توليد امتحانات، ترجمة، مخطط يومي، ومدرّس دردشة. يعمل على جهازك.">
+<meta name="theme-color" content="#07070F">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MINDY AI">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H9l-5 2.5 1.4-4.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h7M8.5 8h4.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 21c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 17h4.5"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8.5 9h7M8.5 13h7M8.5 17h4"/></symbol>
+  <symbol id="i-translate" viewBox="0 0 24 24"><path d="M3.5 6h8M7.5 4v2c0 3.6-1.7 6.6-4 8"/><path d="M5 11c1.2 2.6 3.2 4.3 5.5 5"/><path d="M12.5 20l4-9 4 9M14 17h5"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.2 13.9 9 19.8 10.9 13.9 12.8 12 18.6 10.1 12.8 4.2 10.9 10.1 9z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 6.5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/><path d="M10.5 11v5M13.5 11v5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 6.5V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h1.5"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.4M12 18.6V21M3 12h2.4M18.6 12H21M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><path d="M11 11l8 8M16 16l-2 2M19 13l-2 2"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c3.2 4 5 6.2 5 9.2A5 5 0 0 1 7 12.2C7 10 8 8.8 9 6.8c0 2 .8 3.2 2 3.2 1.2 0 1.2-4 1-7z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10M8 10.5l4 4 4-4M4.5 19h15"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.3 3.6 8.5S14.4 18.1 12 20.5C9.6 18.1 8.4 15.2 8.4 12S9.6 5.9 12 3.5z"/></symbol>
+  <symbol id="i-flash" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h5.5L10 21.5l8-11h-5.5z"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9 6H5.5A2.5 2.5 0 0 0 3 8.5v3A2.5 2.5 0 0 0 5.5 14H7c0 2-1 3.4-3 4"/><path d="M20 6h-3.5A2.5 2.5 0 0 0 14 8.5v3a2.5 2.5 0 0 0 2.5 2.5H18c0 2-1 3.4-3 4"/></symbol>
+</svg>
+
+<div class="orbs" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+
+<main id="app" class="app">
+
+  <!-- ══ SPLASH ══ -->
+  <section class="screen screen-splash is-active" id="screen-splash" aria-hidden="false">
+    <div class="splash-inner">
+      <div class="mark mark-lg" aria-hidden="true"><span>M</span><i class="spark"></i></div>
+      <h1 class="wordmark">MINDY<span>AI</span></h1>
+      <p class="splash-tag" data-i18n="app.tagline">مساعدك الذكي للمذاكرة والتركيز</p>
+      <div class="splash-loader" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <!-- ══ ONBOARDING ══ -->
+  <section class="screen screen-onboard" id="screen-onboarding" aria-hidden="false">
+    <div class="ob-track" id="obTrack">
+      <article class="ob-slide">
+        <div class="ob-art art-1" aria-hidden="true">
+          <div class="float-card fc1"><span class="fc-ico"><svg class="ic"><use href="#i-file"/></svg></span><b>PDF</b><i></i></div>
+          <div class="float-card fc2"><span class="fc-ico"><svg class="ic"><use href="#i-quiz"/></svg></span><b data-i18n="ob.art.quiz">امتحان</b><i></i></div>
+          <div class="float-card fc3"><span class="fc-ico"><svg class="ic"><use href="#i-sparkle"/></svg></span><b data-i18n="ob.art.sum">تلخيص</b><i></i></div>
+          <div class="glow-ring"></div>
+        </div>
+        <h2 data-i18n="ob.1.title">كل مذاكرتك في مكان واحد</h2>
+        <p data-i18n="ob.1.body">مساعد مذاكرة، تلخيص مستندات، امتحانات، ترجمة، ومخطط يومي — من غير ما تتنقل بين عشرة تطبيقات.</p>
+      </article>
+      <article class="ob-slide">
+        <div class="ob-art art-2" aria-hidden="true">
+          <div class="pipe">
+            <div class="pipe-step"><svg class="ic"><use href="#i-file"/></svg><span data-i18n="ob.art.doc">مستند</span></div>
+            <div class="pipe-arrow"></div>
+            <div class="pipe-step hot"><svg class="ic"><use href="#i-sparkle"/></svg><span data-i18n="ob.art.sum">تلخيص</span></div>
+            <div class="pipe-arrow"></div>
+            <div class="pipe-step"><svg class="ic"><use href="#i-quiz"/></svg><span data-i18n="ob.art.quiz">امتحان</span></div>
+          </div>
+        </div>
+        <h2 data-i18n="ob.2.title">من كتابك لامتحان في دقيقة</h2>
+        <p data-i18n="ob.2.body">حمّل الـ PDF أو الصق النص، وخد ملخص للنقاط المهمة، وبعدها امتحان مبني على نفس النص — مش أسئلة جاهزة.</p>
+      </article>
+      <article class="ob-slide">
+        <div class="ob-art art-3" aria-hidden="true">
+          <div class="shield"><svg class="ic"><use href="#i-lock"/></svg></div>
+          <div class="lock-chips"><span data-i18n="ob.art.local">على جهازك</span><span data-i18n="ob.art.offline">بدون نت</span><span data-i18n="ob.art.free">مجاني</span></div>
+        </div>
+        <h2 data-i18n="ob.3.title">بياناتك تفضل عندك</h2>
+        <p data-i18n="ob.3.body">مذكراتك وملفاتك ومهامك محفوظة على جهازك. المحرّك المحلي شغال من غير إنترنت ولا مفاتيح.</p>
+      </article>
+    </div>
+    <div class="ob-foot">
+      <div class="ob-dots" id="obDots"><i class="on"></i><i></i><i></i></div>
+      <div class="ob-actions">
+        <button class="btn btn-ghost" id="obSkip" type="button" data-i18n="common.skip">تخطي</button>
+        <button class="btn btn-primary" id="obNext" type="button" data-i18n="common.next">التالي</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ AUTH ══ -->
+  <section class="screen" id="screen-auth" aria-hidden="true">
+    <div class="auth-wrap">
+      <div class="mark mark-md" aria-hidden="true"><span>M</span><i class="spark"></i></div>
+      <h2 data-i18n="auth.title">اعمل ملفك الشخصي</h2>
+      <p class="muted" data-i18n="auth.sub">على الجهاز ده بس. مفيش سيرفر ومفيش حساب على النت.</p>
+
+      <div class="avatar-pick" id="avatarPick" role="radiogroup" aria-label="avatar"></div>
+
+      <label class="field">
+        <span data-i18n="auth.name">الاسم</span>
+        <input id="authName" type="text" autocomplete="name" maxlength="28" placeholder="أنس">
+      </label>
+      <label class="field">
+        <span data-i18n="auth.email">الإيميل (اختياري)</span>
+        <input id="authEmail" type="email" autocomplete="email" inputmode="email" placeholder="name@mail.com">
+      </label>
+      <label class="switch-row">
+        <span><b data-i18n="auth.pin">قفل برمز</b><small data-i18n="auth.pinSub">٤ أرقام لحماية التطبيق</small></span>
+        <input type="checkbox" id="authPinToggle" class="switch">
+      </label>
+      <div class="field pin-field" id="pinField" hidden>
+        <span data-i18n="auth.pinLabel">الرمز</span>
+        <input id="authPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="••••">
+      </div>
+
+      <button class="btn btn-primary btn-block" id="authGo" type="button" data-i18n="auth.cta">يلا نبدأ</button>
+      <button class="btn btn-link" id="authGuest" type="button" data-i18n="auth.guest">متابعة كضيف</button>
+      <p class="tiny center muted" data-i18n="auth.note">تقدر تغيّر كل ده بعدين من الإعدادات.</p>
+    </div>
+  </section>
+
+  <!-- ══ LOCK ══ -->
+  <section class="screen" id="screen-lock" aria-hidden="true">
+    <div class="lock-wrap">
+      <div class="mark mark-md" aria-hidden="true"><span>M</span><i class="spark"></i></div>
+      <h2 data-i18n="lock.title">أدخل الرمز</h2>
+      <p class="muted" id="lockWho"></p>
+      <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+      <div class="keypad" id="keypad">
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+        <button type="button" class="k-empty" disabled></button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="delete"><svg class="ic"><use href="#i-back"/></svg></button>
+      </div>
+      <p class="tiny muted center" id="lockMsg" data-i18n="lock.hint">الرمز اللي اخترته وقت التسجيل</p>
+    </div>
+  </section>
+
+  <!-- ══ HOME ══ -->
+  <section class="screen" id="screen-home" aria-hidden="true">
+    <header class="home-head">
+      <div class="hh-left">
+        <button class="avatar-btn" id="homeAvatar" type="button" aria-label="profile"><span id="homeAvatarEmoji">🎓</span></button>
+        <div>
+          <p class="hh-hi" id="homeHi" data-i18n="home.hi">أهلاً</p>
+          <p class="hh-date" id="homeDate"></p>
+        </div>
+      </div>
+      <button class="chip chip-lang" id="homeLang" type="button" aria-label="language">EN</button>
+    </header>
+
+    <div class="scroll">
+      <section class="hero-card reveal">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-top">
+          <div>
+            <p class="hero-label" data-i18n="home.streak">سلسلة المذاكرة</p>
+            <p class="hero-streak"><svg class="ic ic-flame"><use href="#i-flame"/></svg><span id="streakNum">0</span> <small data-i18n="home.days">يوم</small></p>
+          </div>
+          <div class="ring" id="todayRing"><svg viewBox="0 0 44 44"><circle class="ring-bg" cx="22" cy="22" r="18"/><circle class="ring-fg" cx="22" cy="22" r="18"/></svg><span id="todayRingTxt">0%</span></div>
+        </div>
+        <div class="hero-stats">
+          <div><b id="statDone">0</b><span data-i18n="home.tasksDone">مهام خلصت</span></div>
+          <div><b id="statLeft">0</b><span data-i18n="home.tasksLeft">فاضلة النهاردة</span></div>
+          <div><b id="statMin">0</b><span data-i18n="home.focusMin">دقيقة تركيز</span></div>
+        </div>
+      </section>
+
+      <button class="start-card" id="startStudy" type="button">
+        <span class="start-glow" aria-hidden="true"></span>
+        <span class="start-ico"><svg class="ic"><use href="#i-book"/></svg></span>
+        <span class="start-txt"><b id="startTitle" data-i18n="review.start">ابدأ المذاكرة</b><small id="startSub"></small></span>
+        <svg class="ic chev"><use href="#i-chevron"/></svg>
+      </button>
+
+      <button class="exam-card" id="examCard" type="button" hidden>
+        <span class="exam-days"><b id="examDays">0</b><small id="examUnit" data-i18n="exam.day">يوم</small></span>
+        <span class="exam-txt"><b id="examName"></b><small id="examDate"></small></span>
+        <svg class="ic chev"><use href="#i-chevron"/></svg>
+      </button>
+
+      <div class="sec-head"><h3 data-i18n="home.tools">أدواتك</h3><button class="link-btn" id="homeToStudy" type="button" data-i18n="common.all">الكل</button></div>
+      <div class="tool-grid" id="homeTools"></div>
+
+      <div class="sec-head"><h3 data-i18n="home.today">مهام النهاردة</h3><button class="link-btn" id="homeToPlanner" type="button" data-i18n="common.open">فتح</button></div>
+      <div class="task-mini" id="homeTasks"></div>
+
+      <section class="tip-card reveal">
+        <span class="tip-ico"><svg class="ic"><use href="#i-flash"/></svg></span>
+        <div><b data-i18n="home.tipTitle">نصيحة اليوم</b><p id="homeTip" data-i18n="home.tip">٢٥ دقيقة تركيز وبعدها ٥ دقايق راحة — أحسن من ساعتين متقطعين.</p></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ══ REVIEW ══ -->
+  <section class="screen" id="screen-review" aria-hidden="true">
+    <header class="bar">
+      <button class="icon-btn" data-back type="button" aria-label="back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <h2 data-i18n="review.title">المراجعة</h2>
+      <span class="bar-spacer"></span>
+    </header>
+    <div class="scroll">
+      <div class="review-top">
+        <div class="progress"><i id="rvProg"></i></div>
+        <span class="quiz-counter" id="rvCount"></span>
+      </div>
+      <div id="rvBody"></div>
+    </div>
+  </section>
+
+  <!-- ══ STUDY HUB ══ -->
+  <section class="screen" id="screen-study" aria-hidden="true">
+    <header class="bar"><h2 data-i18n="study.title">المذاكرة</h2></header>
+    <div class="scroll">
+      <p class="lead muted" data-i18n="study.lead">أربع أدوات بتشتغل على النص اللي بتديه لها — من غير مفاتيح ولا سيرفر.</p>
+      <div class="tool-list" id="studyTools"></div>
+      <div class="sec-head"><h3 data-i18n="study.library">مكتبتك</h3></div>
+      <div id="libraryList" class="library"></div>
+    </div>
+  </section>
+
+
+  <!-- ══ DECK (one saved document's cards) ══ -->
+  <section class="screen" id="screen-deck" aria-hidden="true">
+    <header class="bar">
+      <button class="icon-btn" data-back type="button" aria-label="back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <h2 id="deckTitle">—</h2>
+      <span class="bar-spacer"></span>
+    </header>
+    <div class="scroll">
+      <div id="deckBody"></div>
+    </div>
+  </section>
+
+  <!-- ══ SUMMARIZER ══ -->
+  <section class="screen" id="screen-summarize" aria-hidden="true">
+    <header class="bar">
+      <button class="icon-btn" data-back type="button" aria-label="back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <h2 data-i18n="sum.title">تلخيص مستند</h2>
+      <span class="bar-spacer"></span>
+    </header>
+    <div class="scroll">
+      <div class="dropzone" id="sumDrop">
+        <input type="file" id="sumFile" accept=".pdf,.txt,.md,.docx,.html,.htm,.csv,text/plain,application/pdf" hidden>
+        <svg class="ic dz-ico"><use href="#i-file"/></svg>
+        <b data-i18n="sum.drop">اختار ملف أو اسحبه هنا</b>
+        <small data-i18n="sum.dropSub">PDF · DOCX · TXT · MD — بيتقرأ على جهازك</small>
+        <button class="btn btn-soft" type="button" id="sumPick" data-i18n="sum.browse">اختار ملف</button>
+      </div>
+      <div class="file-chip" id="sumFileChip" hidden><svg class="ic"><use href="#i-file"/></svg><span id="sumFileName"></span><button class="icon-btn sm" id="sumFileClear" type="button" aria-label="remove"><svg class="ic"><use href="#i-close"/></svg></button></div>
+
+      <label class="field">
+        <span data-i18n="common.orPaste">أو الصق النص</span>
+        <textarea id="sumText" rows="6" data-i18n-ph="common.pasteHere" placeholder="الصق النص هنا…"></textarea>
+      </label>
+
+      <div class="seg-row">
+        <span class="seg-label" data-i18n="sum.length">الطول</span>
+        <div class="seg" id="sumLen" role="radiogroup">
+          <button type="button" data-v="short" data-i18n="sum.short">قصير</button>
+          <button type="button" data-v="mid" class="on" data-i18n="sum.mid">متوسط</button>
+          <button type="button" data-v="long" data-i18n="sum.long">مفصل</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="sumRun" type="button"><svg class="ic"><use href="#i-sparkle"/></svg><span data-i18n="sum.run">لخّص</span></button>
+      <div id="sumOut" class="out" hidden></div>
+    </div>
+  </section>
+
+  <!-- ══ TUTOR ══ -->
+  <section class="screen" id="screen-tutor" aria-hidden="true">
+    <header class="bar">
+      <button class="icon-btn" data-back type="button" aria-label="back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <h2 data-i18n="tutor.title">مساعد المذاكرة</h2>
+      <span class="bar-spacer"></span>
+    </header>
+    <div class="scroll">
+      <p class="lead muted" data-i18n="tutor.lead">حوّل أي نص لحزمة مذاكرة: نقاط، مصطلحات، وكروت مراجعة.</p>
+      <label class="field">
+        <span data-i18n="tutor.source">النص أو الملاحظات</span>
+        <textarea id="tutorText" rows="7" data-i18n-ph="tutor.ph" placeholder="الصق الدرس أو ملاحظاتك…"></textarea>
+      </label>
+      <button class="btn btn-primary btn-block" id="tutorRun" type="button"><svg class="ic"><use href="#i-sparkle"/></svg><span data-i18n="tutor.run">اعمل حزمة مذاكرة</span></button>
+      <div id="tutorOut" class="out" hidden></div>
+    </div>
+  </section>
+
+  <!-- ══ QUIZ ══ -->
+  <section class="screen" id="screen-quiz" aria-hidden="true">
+    <header class="bar">
+      <button class="icon-btn" data-back type="button" aria-label="back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <h2 data-i18n="quiz.title">امتحان</h2>
+      <span class="bar-spacer"></span>
+    </header>
+    <div class="scroll" id="quizBody">
+      <div class="quiz-setup" id="quizSetup">
+        <section class="card" id="quizMaterial">
+          <div class="card-head"><svg class="ic"><use href="#i-book"/></svg><h3 data-i18n="exam.fromMaterial">امتحان من موادك</h3></div>
+          <div id="quizDocList" class="doc-list"></div>
+        </section>
+        <label class="field">
+          <span data-i18n="quiz.source">النص اللي الامتحان يتبني منه</span>
+          <textarea id="quizText" rows="6" data-i18n-ph="common.pasteHere" placeholder="الصق النص هنا…"></textarea>
+        </label>
+        <button class="btn btn-ghost btn-block" id="quizUseLast" type="button" hidden data-i18n="quiz.useLast">استخدم آخر مستند</button>
+        <div class="seg-row">
+          <span class="seg-label" data-i18n="quiz.count">عدد الأسئلة</span>
+          <div class="seg" id="quizCount">
+            <button type="button" data-v="5">5</button>
+            <button type="button" data-v="8" class="on">8</button>
+            <button type="button" data-v="12">12</button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" id="quizRun" type="button"><svg class="ic"><use href="#i-quiz"/></svg><span data-i18n="quiz.run">اعمل الامتحان</span></button>
+        <p class="tiny muted center" data-i18n="quiz.note">الأسئلة بتتولّد من جُمل النص نفسه: فراغات واختيار من متعدد وصح/غلط.</p>
+      </div>
+      <div class="quiz-play" id="quizPlay" hidden>
+        <div class="quiz-top">
+          <div class="progress"><i id="quizProg"></i></div>
+          <span class="quiz-counter" id="quizCounter">1 / 8</span>
+        </div>
+        <div class="q-card" id="qCard"></div>
+        <div class="q-actions"><button class="btn btn-primary btn-block" id="quizNext" type="button" disabled data-i18n="quiz.next">التالي</button></div>
+      </div>
+      <div class="quiz-result" id="quizResult" hidden></div>
+    </div>
+  </section>
+
+  <!-- ══ TRANSLATE ══ -->
+  <section class="screen" id="screen-translate" aria-hidden="true">
+    <header class="bar">
+      <button class="icon-btn" data-back type="button" aria-label="back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <h2 data-i18n="tr.title">ترجمة</h2>
+      <span class="bar-spacer"></span>
+    </header>
+    <div class="scroll">
+      <div class="tr-head">
+        <span class="lang-pill" id="trFrom">العربية</span>
+        <button class="icon-btn swap" id="trSwap" type="button" aria-label="swap"><svg class="ic"><use href="#i-swap"/></svg></button>
+        <span class="lang-pill" id="trTo">English</span>
+      </div>
+      <textarea id="trInput" rows="5" data-i18n-ph="tr.ph" placeholder="اكتب أو الصق النص…"></textarea>
+      <div class="tr-actions">
+        <button class="btn btn-primary grow" id="trRun" type="button"><svg class="ic"><use href="#i-translate"/></svg><span data-i18n="tr.run">ترجم</span></button>
+        <button class="icon-btn" id="trSpeakIn" type="button" aria-label="listen"><svg class="ic"><use href="#i-speaker"/></svg></button>
+      </div>
+      <div class="out" id="trOut" hidden></div>
+    </div>
+  </section>
+
+  <!-- ══ PLANNER ══ -->
+  <section class="screen" id="screen-planner" aria-hidden="true">
+    <header class="bar">
+      <h2 data-i18n="planner.title">المخطط</h2>
+      <span class="bar-spacer"></span>
+      <button class="icon-btn" id="planAdd" type="button" aria-label="add task"><svg class="ic"><use href="#i-plus"/></svg></button>
+    </header>
+    <div class="scroll">
+      <div class="week" id="weekStrip"></div>
+      <div class="day-head">
+        <h3 id="dayTitle"></h3>
+        <div class="day-progress"><span id="dayCount"></span><div class="progress sm"><i id="dayProg"></i></div></div>
+      </div>
+      <div id="taskList" class="task-list"></div>
+
+      <section class="focus-card">
+        <div class="focus-left">
+          <span class="focus-label" data-i18n="planner.focus">جلسة تركيز</span>
+          <b id="focusTime">25:00</b>
+          <small id="focusSessions" data-i18n="planner.sessions">0 جلسة النهاردة</small>
+        </div>
+        <div class="focus-actions">
+          <button class="btn btn-soft" id="focusToggle" type="button" data-i18n="planner.start">ابدأ</button>
+          <button class="icon-btn" id="focusReset" type="button" aria-label="reset"><svg class="ic"><use href="#i-swap"/></svg></button>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ══ CHAT ══ -->
+  <section class="screen screen-chat" id="screen-chat" aria-hidden="true">
+    <header class="bar">
+      <div class="chat-title"><span class="dot-online"></span><h2 data-i18n="chat.title">مدرّس MINDY</h2></div>
+      <span class="bar-spacer"></span>
+      <button class="icon-btn" id="chatClear" type="button" aria-label="clear"><svg class="ic"><use href="#i-trash"/></svg></button>
+    </header>
+    <div class="chat-body" id="chatBody"></div>
+    <div class="chat-composer" id="chatComposer">
+      <textarea id="chatInput" rows="1" data-i18n-ph="chat.ph" placeholder="اسأل عن أي حاجة في المنهج…"></textarea>
+      <button class="send-btn" id="chatSend" type="button" aria-label="send"><svg class="ic"><use href="#i-sparkle"/></svg></button>
+    </div>
+  </section>
+
+  <!-- ══ PROFILE ══ -->
+  <section class="screen" id="screen-profile" aria-hidden="true">
+    <header class="bar"><h2 data-i18n="profile.title">حسابي</h2></header>
+    <div class="scroll">
+      <section class="profile-card">
+        <div class="avatar-lg" id="profAvatar">🎓</div>
+        <div class="pc-info">
+          <b id="profName">—</b>
+          <span id="profEmail" class="muted"></span>
+          <span class="badge" id="profBadge" data-i18n="profile.local">ملف محلي</span>
+        </div>
+        <button class="icon-btn" id="profEdit" type="button" aria-label="edit"><svg class="ic"><use href="#i-settings"/></svg></button>
+      </section>
+      <div class="stat-grid">
+        <div class="stat"><b id="psTasks">0</b><span data-i18n="profile.tasks">مهمة خلصت</span></div>
+        <div class="stat"><b id="psSummaries">0</b><span data-i18n="profile.summaries">تلخيص</span></div>
+        <div class="stat"><b id="psQuizzes">0</b><span data-i18n="profile.quizzes">امتحان</span></div>
+        <div class="stat"><b id="psStreak">0</b><span data-i18n="profile.streak">أيام متتابعة</span></div>
+      </div>
+      <nav class="row-list">
+        <button class="row" type="button" id="rowSettings"><svg class="ic"><use href="#i-settings"/></svg><span data-i18n="profile.settings">الإعدادات</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+        <button class="row" type="button" id="rowLang"><svg class="ic"><use href="#i-globe"/></svg><span data-i18n="profile.lang">اللغة</span><em id="rowLangVal">العربية</em><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+        <button class="row" type="button" id="rowAbout"><svg class="ic"><use href="#i-sparkle"/></svg><span data-i18n="profile.about">عن التطبيق</span><svg class="ic chev"><use href="#i-chevron"/></svg></button>
+      </nav>
+      <p class="tiny muted center" data-i18n="profile.foot">MINDY AI · نسخة 1.0 · بياناتك على جهازك</p>
+    </div>
+  </section>
+
+  <!-- ══ SETTINGS ══ -->
+  <section class="screen" id="screen-settings" aria-hidden="true">
+    <header class="bar">
+      <button class="icon-btn" data-back type="button" aria-label="back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <h2 data-i18n="set.title">الإعدادات</h2>
+      <span class="bar-spacer"></span>
+    </header>
+    <div class="scroll">
+      <section class="card">
+        <div class="card-head"><svg class="ic"><use href="#i-globe"/></svg><h3 data-i18n="set.lang">اللغة</h3></div>
+        <div class="seg wide" id="setLang"><button type="button" data-v="ar" class="on">العربية</button><button type="button" data-v="en">English</button></div>
+        <p class="tiny muted" data-i18n="set.langHint">العربي بيتقلب RTL بالكامل، والاختيار بيتحفظ.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><svg class="ic"><use href="#i-key"/></svg><h3 data-i18n="set.key">مفتاح Gemini</h3></div>
+        <p class="tiny muted" data-i18n="set.keyHint">اختياري. بمفتاح مجاني من Google AI Studio يشتغل المدرّس والتلخيص الأذكى. المفتاح بيتخزن على جهازك بس ومش بيتبعت لأي حد غير Google.</p>
+        <div class="key-row">
+          <input id="setKey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…">
+          <button class="icon-btn" id="setKeyEye" type="button" aria-label="show"><svg class="ic"><use href="#i-lock"/></svg></button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary grow" id="setKeySave" type="button" data-i18n="common.save">حفظ</button>
+          <button class="btn btn-soft" id="setKeyTest" type="button" data-i18n="set.test">اختبر</button>
+          <button class="btn btn-ghost" id="setKeyClear" type="button" data-i18n="common.remove">مسح</button>
+        </div>
+        <p class="tiny" id="setKeyState"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><svg class="ic"><use href="#i-calendar"/></svg><h3 data-i18n="exam.title">امتحان قادم</h3></div>
+        <p class="tiny muted" data-i18n="exam.hint">حدد تاريخ الامتحان وهتلاقي العد التنازلي على الرئيسية.</p>
+        <div class="btn-row">
+          <button class="btn btn-soft grow" id="setExam" type="button" data-i18n="exam.set">حدد الامتحان</button>
+          <button class="btn btn-ghost" id="clearExam" type="button" data-i18n="common.remove">مسح</button>
+        </div>
+        <p class="tiny" id="examState"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><svg class="ic"><use href="#i-user"/></svg><h3 data-i18n="set.profile">الملف</h3></div>
+        <label class="field"><span data-i18n="auth.name">الاسم</span><input id="setName" type="text" maxlength="28"></label>
+        <label class="field"><span data-i18n="auth.email">الإيميل (اختياري)</span><input id="setEmail" type="email"></label>
+        <button class="btn btn-soft btn-block" id="setProfileSave" type="button" data-i18n="common.save">حفظ</button>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><svg class="ic"><use href="#i-download"/></svg><h3 data-i18n="set.data">البيانات</h3></div>
+        <div class="btn-row">
+          <button class="btn btn-soft grow" id="setExport" type="button" data-i18n="set.export">تصدير نسخة</button>
+          <button class="btn btn-ghost danger" id="setWipe" type="button" data-i18n="set.wipe">مسح الكل</button>
+        </div>
+        <p class="tiny muted" data-i18n="set.dataHint">كل حاجة (المهام، الملخصات، المحادثات، المفتاح) متخزنة في متصفحك. مسح الكل بيرجّع التطبيق جديد.</p>
+      </section>
+
+      <section class="card about-card">
+        <b>MINDY AI</b>
+        <p class="tiny muted" data-i18n="set.about">مساعد مذاكرة بيعمل شغله على جهازك: تلخيص استخلاصي، امتحانات من نصك، قاموس أوفلاين، ومخطط. من غير سيرفر.</p>
+        <p class="tiny muted" id="setVersion">v1.0.0</p>
+      </section>
+    </div>
+  </section>
+
+  <!-- ══ ABOUT (modal-ish screen) ══ -->
+  <section class="screen" id="screen-about" aria-hidden="true">
+    <header class="bar">
+      <button class="icon-btn" data-back type="button" aria-label="back"><svg class="ic"><use href="#i-back"/></svg></button>
+      <h2 data-i18n="about.title">عن التطبيق</h2>
+      <span class="bar-spacer"></span>
+    </header>
+    <div class="scroll">
+      <div class="mark mark-md center-mark" aria-hidden="true"><span>M</span><i class="spark"></i></div>
+      <h3 class="center" data-i18n="about.h">MINDY AI</h3>
+      <p class="muted center" data-i18n="about.p">تطبيق مذاكرة بيعمل على جهازك. المحرّك المحلي بيشتغل بدون إنترنت ولا مفاتيح.</p>
+      <div class="card">
+        <div class="card-head"><svg class="ic"><use href="#i-file"/></svg><h3 data-i18n="about.engine">المحرّك المحلي</h3></div>
+        <ul class="ticks">
+          <li data-i18n="about.e1">قراءة PDF وDOCX ونصوص على الجهاز</li>
+          <li data-i18n="about.e2">تلخيص استخلاصي بجُمل من النص نفسه</li>
+          <li data-i18n="about.e3">أسئلة مولّدة من جُمل النص</li>
+          <li data-i18n="about.e4">قاموس عربي/إنجليزي أوفلاين + ترجمة أونلاين لما النت متاح</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-head"><svg class="ic"><use href="#i-key"/></svg><h3 data-i18n="about.key">بمفتاح Gemini</h3></div>
+        <ul class="ticks">
+          <li data-i18n="about.k1">دردشة مع مدرّس ذكي</li>
+          <li data-i18n="about.k2">تلخيص أدق للنصوص الطويلة</li>
+        </ul>
+        <p class="tiny muted" data-i18n="about.k3">من غير مفتاح، الدردشة والتلخيص الذكي بيقولوا لك إنهم محتاجين مفتاح — مش بيدّعوا إجابة.</p>
+      </div>
+      <p class="tiny muted center" data-i18n="about.privacy">مفيش سيرفر بيستقبل بياناتك. المفتاح والمحتوى على جهازك.</p>
+    </div>
+  </section>
+
+</main>
+
+<nav class="tabbar" id="tabbar" aria-label="tabs">
+  <button class="tab on" data-tab="home" type="button"><svg class="ic"><use href="#i-home"/></svg><span data-i18n="tab.home">الرئيسية</span></button>
+  <button class="tab" data-tab="study" type="button"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="tab.study">المذاكرة</span><i class="tab-badge" id="studyBadge" hidden>0</i></button>
+  <button class="tab" data-tab="planner" type="button"><svg class="ic"><use href="#i-calendar"/></svg><span data-i18n="tab.planner">المخطط</span></button>
+  <button class="tab" data-tab="chat" type="button"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="tab.chat">الشات</span></button>
+  <button class="tab" data-tab="profile" type="button"><svg class="ic"><use href="#i-user"/></svg><span data-i18n="tab.profile">حسابي</span></button>
+</nav>
+
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet" id="sheetTask" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grab"></div>
+    <h3 id="sheetTitle" data-i18n="task.new">مهمة جديدة</h3>
+    <label class="field"><span data-i18n="task.title">المهمة</span><input id="taskTitle" type="text" maxlength="90" data-i18n-ph="task.ph" placeholder="مثال: مراجعة الفصل التالت"></label>
+    <label class="field"><span data-i18n="task.subject">المادة</span><input id="taskSubject" type="text" maxlength="24" list="subjectList" data-i18n-ph="task.phSub" placeholder="كيمياء"></label>
+    <datalist id="subjectList"></datalist>
+    <label class="field"><span data-i18n="task.date">التاريخ</span><input id="taskDate" type="date"></label>
+    <div class="btn-row">
+      <button class="btn btn-primary grow" id="taskSave" type="button" data-i18n="common.save">حفظ</button>
+      <button class="btn btn-ghost" id="taskCancel" type="button" data-i18n="common.cancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-wrap" id="examWrap" hidden>
+  <div class="sheet-backdrop" id="examBackdrop"></div>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-grab"></div>
+    <h3 data-i18n="exam.title">امتحان قادم</h3>
+    <label class="field"><span data-i18n="exam.name">اسم الامتحان</span><input id="examNameIn" type="text" maxlength="40" data-i18n-ph="exam.namePh" placeholder="امتحان الكيمياء"></label>
+    <label class="field"><span data-i18n="exam.date">التاريخ</span><input id="examDateIn" type="date"></label>
+    <div class="btn-row">
+      <button class="btn btn-primary grow" id="examSave" type="button" data-i18n="common.save">حفظ</button>
+      <button class="btn btn-ghost" id="examCancel" type="button" data-i18n="common.cancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="i18n.js"></script>
+<script src="dict.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+<script src="tools.js"></script>
+</body>
+</html>
