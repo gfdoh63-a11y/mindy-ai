@@ -547,12 +547,12 @@ const Tools = {
 
     const typeLabel = App.t('quiz.type.' + q.type);
     let inner = `<div class="q-type">${App.esc(typeLabel)}</div>
-      <div class="q-text">${App.esc(q.prompt).replace(/____/g, '<u>____</u>')}</div>`;
+      <div class="q-text" dir="auto">${App.esc(q.prompt).replace(/____/g, '<u>____</u>')}</div>`;
 
     if (q.type === 'mcq') {
       inner += `<div class="q-opts">${q.options.map((o, k) => `
         <button class="q-opt ${this.quiz.selected === k ? 'sel' : ''}" type="button" data-opt="${k}">
-          <span class="marker">${App.esc(String.fromCharCode(65 + k))}</span><span>${App.esc(o)}</span>
+          <span class="marker">${App.esc(String.fromCharCode(65 + k))}</span><span dir="auto">${App.esc(o)}</span>
         </button>`).join('')}</div>`;
     } else if (q.type === 'tf') {
       inner += `<div class="q-opts">
@@ -630,10 +630,10 @@ const Tools = {
       <div class="review">
         ${this.quiz.answers.map((a, i) => `
           <div class="review-row">
-            <div class="rr-q">${App.n(i + 1)}. ${App.esc(a.q.prompt)}</div>
+            <div class="rr-q" dir="auto">${App.n(i + 1)}. ${App.esc(a.q.prompt)}</div>
             <div class="${a.ok ? 'rr-a' : 'rr-w'}">${App.esc(String(a.given))}</div>
             ${a.ok ? '' : `<div class="rr-a">${App.esc(App.t('quiz.answerWas', { a: a.q.answerText === 'true' ? App.t('quiz.true') : a.q.answerText === 'false' ? App.t('quiz.false') : a.q.answerText }))}</div>`}
-            ${a.q.source ? `<div class="rr-why">${App.esc(App.t('quiz.why'))} ${App.esc(a.q.source)}</div>` : ''}
+            ${a.q.source ? `<div class="rr-why" dir="auto">${App.esc(App.t('quiz.why'))} ${App.esc(a.q.source)}</div>` : ''}
           </div>`).join('')}
       </div>
       <button class="btn btn-primary btn-block" type="button" data-quiz-retry style="margin-top:16px">
